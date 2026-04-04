@@ -1,12 +1,16 @@
-import React from 'react';
-import Logo from './assets/images/logo192.png';
-
 export default function Home() {
     return (
-        <div style={{ padding: '20px', textAlign: 'center' }}>
-            <img src={Logo} alt="Logo" style={{ width: '150px', marginBottom: '20px' }} />
-            <h1>Welcome to Home</h1>
-            <p>This is a simple home page.</p>
+        <div className="p-5">
+            <h2 className="text-center">Welcome to <span className="small">🏠 </span>Home Page</h2>
+            <hr></hr>
+            <div className="container mt-5">
+                <h4>This is a simple <u>HOME</u> page, you can visit it by using the <a className="link-primary text-decoration-none fw-semibold" href="home">/home</a> route</h4>
+                <p>Feel free to navigate back to
+                    <a className="link-danger mx-1 fw-semibold text-decoration-none" href="/about-us">/about-us</a>
+                    <a className="link-danger mx-1 fw-semibold text-decoration-none" href="/info">/info</a>
+                    routes in Navbar
+                </p>
+            </div>
         </div>
     );
 }
