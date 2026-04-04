@@ -10,12 +10,6 @@ function Navbar(props) {
             <div className="collapse navbar-collapse justify-content-between" id="navbarNavDropdown">
                 <ul className="navbar-nav mr-auto">
                     <li className="nav-item">
-                        <Link className={`nav-link ${props.cls}`} to="/home">Home</Link>
-                    </li>
-                    <li className="nav-item">
-                        <Link className='nav-link' to="/about-us">About us</Link>
-                    </li>
-                    <li className="nav-item">
                         <Link className='nav-link' to="/info">About this lesson</Link>
                     </li>
                 </ul>
