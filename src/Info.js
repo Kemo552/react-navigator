@@ -1,90 +1,52 @@
-import Navbar from "./components/Navbar";
-import ToggleButton from "./components/ToggleButton";
+import { Link } from "react-router-dom";
 
 function Info() {
     return (
         <div className="p-5">
             <div className="justify-content-between navbar">
-                <h2>About this lesson: <span className="text-primary">/use_effect</span> branch</h2>
-                <p className="code"><span className="text-light">terminal></span> git checkout <span className="text-warning">use_effect</span></p>
+                <h2>About this lesson: <span className="text-primary">/clone_element</span> branch</h2>
+                <p className="code"><span className="text-light">terminal></span> git checkout <span className="text-warning">clone_element</span></p>
             </div>
             <hr></hr>
             <div className="container mt-5">
-                <h3 className="mb-5">This branch is created to understand <span className="text-bg-success fw-bold px-1 fst-italic">useEffect()</span> hook in React.js</h3>
+                <h3 className="mb-5">This branch is created to understand <span className="text-bg-success fw-bold px-1 fst-italic">React.cloneElement()</span> method in React.js</h3>
                 <ul className="d-grid gap-5">
                     <li>
-                        <h3>What is useEffect() hook?</h3>
+                        <h3>What is React.cloneElement() method and why do we use it?</h3>
                         <p>
-                            useEffect() is a React Hook that lets you perform side effects in functional components.
+                            React.cloneElement() is a method that lets you clone a React element and modify its props or children without changing the original element.
                         </p>
-                        <p>Side effects include things like:</p>
+                        <p>We use React.cloneElement() when we want to:</p>
                         <ul>
-                            <li>Fetching data from an API</li>
-                            <li>Updating the DOM manually</li>
-                            <li>Setting up subscriptions or timers</li>
+                            <li>Pass additional props to a child component</li>
+                            <li>Modify existing props</li>
+                            <li>Enhance or control children dynamically</li>
                         </ul>
                         <hr></hr>
                     </li>
                     <li>
-                        <h3>How does useEffect() actually work?</h3>
-                        <p>The idea in one line
-                            <span className="fw-bold mx-1">It tells React: 👉 “After rendering, run this code.”</span>
+                        <h3>How does cloneElement() actually work?</h3>
+                        <p>
+                            <span className="fw-bold mx-1">cloneElements()</span>
+                            creates a copy of a React element and lets you add or override props and children without changing the original element.
                         </p>
                         <p>
-                            <span className="fw-bold">To better understand</span> how it works, we will use an example of changing the name of the browser tab
-                            using the useEffect hook in React. When you click the button below, keep an eye on the tab title—it
-                            will change.
+                            <span className="fw-bold">To better understand</span> how it works, we will use an example of changing the gap between links in the footer.
+                            This example shows how we can control the spacing between list items dynamically.
                         </p>
-                        <ToggleButton />
                         <hr></hr>
                         <h3>How can we implement this thing?</h3>
                         <ul className="d-grid gap-4 list-unstyled">
                             <li>
-                                <h5>I have defined a new component called <span className="text-success fw-bold">{"<ToggleButton />"}</span> inside components folder</h5>
-                                <p>This component uses the useEffect hook to update the browser tab title whenever the state changes.</p>
-                                <p>First, we create a state called <b>toggle</b> using useState, which starts as false.
-                                    When the button is clicked, the changeToggle function runs and switches the value of toggle between true and false.</p>
+                                <h5>I have defined a new component called <span className="text-success fw-bold">{"<Example />"}</span> inside components folder</h5>
+                                <p>This component uses a child component called <span className="text-success fw-bold">{"<Row />"}</span> to control the spacing between list items.</p>
+                                <p>The <span className="text-success fw-bold">{"<Row />"}</span>component receives a spacing prop and applies it to its children. It uses React.Children.map()
+                                    to loop through each child element and React.cloneElement() to add custom styles (padding) without modifying the original elements.</p>
+                                <p>By changing the spacing prop, we can dynamically adjust the gap between the list items.</p>
                                 <p className="code">
-                                    <p className="mb-0">const [<span className="text-warning">toggle, setToggle</span>] = useState(<span className="text-danger">false</span>);</p>
-                                    <p className="mb-0">const <span className="text-info">changeToggle</span> = () => {"{"}</p>
-                                    <p className="mb-0 ps-3"><span className="text-warning">setToggle(<span className="text-light">!toggle</span>);</span></p>
-                                    <p>};</p>
-                                </p>
-                            </li>
-                            <li>
-                                <h5>useEffect() hook</h5>
-                                <p>useEffect listens for changes in the toggle state.</p>
-                                <p>
-                                    Every time toggle changes, the effect runs.
-                                    Inside the effect, we update document.title:
-                                    <ul>
-                                        <li>If toggle is true → the tab title becomes "React App - Changed!"</li>
-                                        <li>If toggle is false → it goes back to "React App"</li>
-                                    </ul>
-                                </p>
-                                <p className="code">
-                                    <p className="mb-0"><span className="text-warning">useEffect</span>(() => {"{"}</p>
-                                    <p className="mb-0">document.title =  <span className="text-info">toggle</span>  ? "React App - Changed!" : "React App";</p>
-                                    <p>}, [<span className="text-info">toggle</span>]);</p>
-                                </p>
-                                <p className="alert alert-info">
-                                    Important Note:
-
-                                    <ul className="my-1 bg-white py-2">
-                                        <li>
-                                            The square brackets <span className="fw-bold text-success">{"[]"}</span> at the end of the hook is known as dependency array in useEffect
-                                        </li>
-                                        <li>
-                                            By adding <span className="fw-bold text-success">{"[toggle]"}</span>, the effect will run only when toggle changes.
-                                            This ensures the browser tab title updates exactly when needed—no more, no less.
-                                        </li>
-                                    </ul>
-                                </p>
-                            </li>
-                            <li>
-                                <h5>Now, all we have to do is to call changeToggle() function inside onClick() event in a button tag as follows:</h5>
-                                <p className="code">
-                                    <p className="mb-0">{"<button onClick={"}<span className="text-warning">changeToggle</span>}>change title of this tab{"</button>"}</p>
+                                    <p className="mb-0"><span className="text-warning">{"<Row"}<span className="text-info px-2">spacing={"{'10px'}"}</span>>...{"</Row>"}</span></p>
+                                    <p className="mb-0"><span className="text-warning">{"<Row"}<span className="text-info px-2">spacing={"{'20px'}"}</span>>...{"</Row>"}</span></p>
+                                    <p className="mt-2 border-top pt-2">Visit this page to see the result: <Link className='btn btn-success' to="/example">Example</Link></p>
                                 </p>
                             </li>
                         </ul>
