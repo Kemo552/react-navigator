@@ -36,34 +36,56 @@ function Info() {
                             will change.
                         </p>
                         <ToggleButton />
+                        <hr></hr>
+                        <h3>How can we implement this thing?</h3>
                         <ul className="d-grid gap-4 list-unstyled">
                             <li>
-                                <h5>1. Add a <span className="text-success">{"<Routes>"}</span> container and define your routes inside App.js</h5>
+                                <h5>I have defined a new component called <span className="text-success fw-bold">{"<ToggleButton />"}</span> inside components folder</h5>
+                                <p>This component uses the useEffect hook to update the browser tab title whenever the state changes.</p>
+                                <p>First, we create a state called <b>toggle</b> using useState, which starts as false.
+                                    When the button is clicked, the changeToggle function runs and switches the value of toggle between true and false.</p>
                                 <p className="code">
-                                    <p className="text-warning mb-0">{"<Routes>"}</p>
-                                    <span className="text-warning me-3 ps-4">{"<Route"}</span>
-                                    <span className="text-info me-3">path='/home'</span>
-                                    <span className="text-success fw-bold">element={"{ <Home /> }"}</span>
-                                    >Home
-                                    <span className="text-warning">{"</Route>"}</span>
-                                    <p className="text-warning mb-0">{"</Routes>"}</p>
+                                    <p className="mb-0">const [<span className="text-warning">toggle, setToggle</span>] = useState(<span className="text-danger">false</span>);</p>
+                                    <p className="mb-0">const <span className="text-info">changeToggle</span> = () => {"{"}</p>
+                                    <p className="mb-0 ps-3"><span className="text-warning">setToggle(<span className="text-light">!toggle</span>);</span></p>
+                                    <p>};</p>
                                 </p>
-                                <ol className="border bg-white py-2">
-                                    <p className="fw-bold">Important Notes:</p>
-                                    <li>
-                                        All routes should be wrapped inside <span className="fw-bold text-success">{"<Routes>"}</span> tag.
-                                    </li>
-                                    <li>
-                                        The path refers to the route URI, and element refers to the component being rendered (here, we render the <span className="fw-bold text-success">{"<Home />"}</span> component)
-                                    </li>
-                                </ol>
                             </li>
                             <li>
-                                <h5>2. Replace <span className="text-success">{"<a>"}</span> tag with <span className="text-success">{"<Link>"}</span></h5>
-                                <h6>before:</h6>
-                                <p className="code"><span className="text-warning me-3">{"<a"}</span><span className="text-info">href='/home'</span>> Home <span className="text-warning">{"</a>"}</span></p>
-                                <h6>after:</h6>
-                                <p className="code"><span className="text-warning me-3">{"<Link"}</span><span className="text-info">to='/home'</span>> Home <span className="text-warning">{"</Link>"}</span></p>
+                                <h5>useEffect() hook</h5>
+                                <p>useEffect listens for changes in the toggle state.</p>
+                                <p>
+                                    Every time toggle changes, the effect runs.
+                                    Inside the effect, we update document.title:
+                                    <ul>
+                                        <li>If toggle is true → the tab title becomes "React App - Changed!"</li>
+                                        <li>If toggle is false → it goes back to "React App"</li>
+                                    </ul>
+                                </p>
+                                <p className="code">
+                                    <p className="mb-0"><span className="text-warning">useEffect</span>(() => {"{"}</p>
+                                    <p className="mb-0">document.title =  <span className="text-info">toggle</span>  ? "React App - Changed!" : "React App";</p>
+                                    <p>}, [<span className="text-info">toggle</span>]);</p>
+                                </p>
+                                <p className="alert alert-info">
+                                    Important Note:
+
+                                    <ul className="my-1 bg-white py-2">
+                                        <li>
+                                            The square brackets <span className="fw-bold text-success">{"[]"}</span> at the end of the hook is known as dependency array in useEffect
+                                        </li>
+                                        <li>
+                                            By adding <span className="fw-bold text-success">{"[toggle]"}</span>, the effect will run only when toggle changes.
+                                            This ensures the browser tab title updates exactly when needed—no more, no less.
+                                        </li>
+                                    </ul>
+                                </p>
+                            </li>
+                            <li>
+                                <h5>Now, all we have to do is to call changeToggle() function inside onClick() event in a button tag as follows:</h5>
+                                <p className="code">
+                                    <p className="mb-0">{"<button onClick={"}<span className="text-warning">changeToggle</span>}>change title of this tab{"</button>"}</p>
+                                </p>
                             </li>
                         </ul>
                     </li>
