@@ -1,77 +1,65 @@
-import React from "react";
+import React, { useState } from "react";
 
-const Row = ({ children, spacing }) => {
-    const childStyle = {
-        paddingTop: `${spacing}`,
-        paddingBottom: `${spacing}`,
-    };
-
+const Button = ({ children, background, setShow }) => {
     return (
-        <div className="col-4 p-5 bg-dark text-light">
-            <h5>Section</h5>
-            <p className="alert alert-warning">Gap between elements: {spacing}</p>
-            <ul className="nav flex-column">
-                {
-                    React.Children.map(children, (child, index) => {
-                        return React.cloneElement(child, {
-                            style: {
-                                ...child.props.style,
-                                ...childStyle
-                            }
-                        })
-                    })
-                }
-            </ul>
+        <button className={`btn btn-${background}`} onClick={() => setShow(false)}>
+            {children}
+        </button>
+    );
+}
+
+const DeleteButton = ({ setShow }) => {
+    return (
+        <Button background={"danger"} setShow={setShow}>Delete</Button>
+    );
+}
+
+const CancelButton = ({ setShow }) => {
+    return (
+        <Button background={"light"} setShow={setShow}>Cancel</Button>
+    );
+}
+
+const Modal = ({ show, setShow }) => {
+    if (!show) return null
+    return (
+        <div>
+            <div className="modal fade show d-block" tabIndex="-1">
+                <div className="modal-dialog">
+                    <div className="modal-content">
+                        <div className="modal-header">
+                            <h5 className="modal-title">Modal title</h5>
+                            <button
+                                className="btn-close"
+                                onClick={() => setShow(false)}
+                            ></button>
+                        </div>
+                        <div className="modal-body">
+                            <p>Do you really want to delete this thing?</p>
+                        </div>
+                        <div className="modal-footer">
+                            <CancelButton setShow={setShow} />
+                            <DeleteButton setShow={setShow} />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div className="modal-backdrop fade show"></div>
         </div>
     );
-};
+}
 
 export default function Example() {
+    const [show, setShow] = useState(false);
 
     return (
         <div className="container py-5">
-            <h3>This example related to Footer</h3>
-            <p>
-                Instead of duplicate the code, all we have to do is to call
-                <span className="text-success fw-bold px-1">{"<Row />"}</span>
-                element and control the spacing as we need.
-            </p>
-            <div className="d-flex">
-                <Row spacing={"10px"}>
-                    <li className="nav-item mb-2">
-                        <a href="/" className="nav-link p-0 text-body-light">Home</a>
-                    </li>
-                    <li className="nav-item mb-2">
-                        <a href="/" className="nav-link p-0 text-body-light">Features</a>
-                    </li>
-                    <li className="nav-item mb-2">
-                        <a href="/" className="nav-link p-0 text-body-light">Pricing</a>
-                    </li>
-                    <li className="nav-item mb-2">
-                        <a href="/" className="nav-link p-0 text-body-light">FAQs</a>
-                    </li>
-                    <li className="nav-item mb-2">
-                        <a href="/" className="nav-link p-0 text-body-light">About</a>
-                    </li>
-                </Row>
-                <Row spacing={"20px"}>
-                    <li className="nav-item mb-2">
-                        <a href="/" className="nav-link p-0 text-body-light">Home</a>
-                    </li>
-                    <li className="nav-item mb-2">
-                        <a href="/" className="nav-link p-0 text-body-light">Features</a>
-                    </li>
-                    <li className="nav-item mb-2">
-                        <a href="/" className="nav-link p-0 text-body-light">Pricing</a>
-                    </li>
-                    <li className="nav-item mb-2">
-                        <a href="/" className="nav-link p-0 text-body-light">FAQs</a>
-                    </li>
-                    <li className="nav-item mb-2">
-                        <a href="/" className="nav-link p-0 text-body-light">About</a>
-                    </li>
-                </Row>
-            </div>
-        </div >
+            <h3 className="pb-3">This example shows how do containment works in React.js</h3>
+            <p>Click this button to pop-up the modal</p>
+            <button type="button" class="btn btn-primary" data-toggle="modal" onClick={() => setShow(true)}>
+                Launch demo modal
+            </button>
+            <Modal show={show} setShow={setShow} />
+        </div>
     );
 }
