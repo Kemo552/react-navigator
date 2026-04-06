@@ -4,6 +4,7 @@ import Footer from "./components/Footer";
 import Info from './Info';
 import "./App.css";
 import Example from './components/Example';
+import Example2 from './components/Example2';
 
 function App() {
 
@@ -17,7 +18,8 @@ function App() {
         <Routes>
           <Route path='/' element={<Navigate to="/info" replace />}>Info</Route>
           <Route path='/info' element={<Info />}>Info</Route>
-          <Route path='/example' element={<Example />}>Info</Route>
+          <Route path='/example' element={<Example />}>Example 1</Route>
+          <Route path='/example-2' element={<Example2 />}>Example 2</Route>
         </Routes>
       </section>
 
