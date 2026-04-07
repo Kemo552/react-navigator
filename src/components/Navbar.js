@@ -13,10 +13,7 @@ function Navbar(props) {
                         <Link className='nav-link' to="/info">About this lesson</Link>
                     </li>
                     <li className="nav-item">
-                        <Link className='nav-link' to="/example">Example 1</Link>
-                    </li>
-                    <li className="nav-item">
-                        <Link className='nav-link' to="/example-2">Example 2</Link>
+                        <Link className='nav-link' to="/example">Example</Link>
                     </li>
                 </ul>
                 <ul className="navbar-nav">
