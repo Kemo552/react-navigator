@@ -1,33 +1,67 @@
-import { useReducer } from "react";
+import { useState } from "react";
 
-const reducer = (state, action) => {
-    if (action.type === 'buy')
-        return { money: state.money - 10 };
-    if (action.type === 'sell')
-        return { money: state.money + 10 };
-    return state;
+const GoalForm = (props) => {
+    const [data, setData] = useState({ goal: "", by: "" });
+
+    const changeHandler = (event) => {
+        setData({
+            ...data, //* We use the spread operator here to keep the existing state values while updating only the field that changed.
+            [event.target.name]: event.target.value //* It dynamically updates the specific field in the state based on which input triggered the change.
+        });
+    }
+
+    const submitHandler = (event) => {
+        event.preventDefault();
+        props.onAdd(data);
+        setData({ goal: "", by: "" });
+    }
+
+    return (
+        <div className="card d-flex mx-auto" style={{ maxWidth: "30rem" }}>
+            <div className="card-header text-center py-2">
+                <span>My goals</span>
+            </div>
+            <div className="card-body">
+                <form onSubmit={submitHandler} className=" d-flex flex-column">
+                    <input className="form-control mb-3" name="goal" value={data.goal} onChange={changeHandler} placeholder="My goal is .." />
+                    <input className="form-control mb-3" name="by" value={data.by} onChange={changeHandler} placeholder="By .." />
+                    <button className="btn btn-success">Set goal</button>
+                </form>
+            </div>
+        </div>
+    );
+}
+
+const ListOfGoals = (props) => {
+    return (
+        <div className="border container p-5 mt-3 rounded">
+            <h4 className="mb-3">List of goals</h4>
+            <ol className="list-group-flush list-group">
+                {
+                    props.goals.map((g, index) => (
+                        <li key={index} className="list-group-item">
+                            <span>My goal is to {g.goal} by {g.by}</span>
+                        </li>
+                    ))
+                }
+            </ol>
+        </div>
+    );
 }
 
 export default function Example() {
-    const initial = { money: 100 };
-    const [state, dispatch] = useReducer(reducer, initial);
+    const [allGoals, updateAllGoals] = useState([]);
+
+    const addGoal = (goal) => {
+        updateAllGoals([...allGoals, goal]);
+    }
 
     return (
         <div className="container py-5">
-            <h3 className="pb-3">This example shows how does useReducer() work in React.js</h3>
-            <p>Click "sell" button to increase balance by $10, or "buy" to decrease</p>
-            <div className="card mx-auto p-5" style={{ maxWidth: "25rem" }}>
-                <div className="card-title">
-                    <span>Current balance:</span>
-                </div>
-                <div className="card-body">
-                    <span className="form-control">${state.money}</span>
-                    <div className="btn-group d-flex gap-2 mt-2 justify-content-between">
-                        <button onClick={() => dispatch({ type: 'buy' })} className="btn btn-danger rounded">Buy items</button>
-                        <button onClick={() => dispatch({ type: 'sell' })} className="btn btn-success rounded">Sell items</button>
-                    </div>
-                </div>
-            </div>
+            <h3 className="pb-3">This example shows how lifting state up works in React.js</h3>
+            <p>Use this card to add a goal with a deadline</p>
+            <GoalForm onAdd={addGoal} />
+            <ListOfGoals goals={allGoals} />
         </div>
     );
 }
