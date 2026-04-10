@@ -1,67 +1,37 @@
-import { useState } from "react";
-
-const GoalForm = (props) => {
-    const [data, setData] = useState({ goal: "", by: "" });
-
-    const changeHandler = (event) => {
-        setData({
-            ...data, //* We use the spread operator here to keep the existing state values while updating only the field that changed.
-            [event.target.name]: event.target.value //* It dynamically updates the specific field in the state based on which input triggered the change.
-        });
-    }
-
-    const submitHandler = (event) => {
-        event.preventDefault();
-        props.onAdd(data);
-        setData({ goal: "", by: "" });
-    }
-
-    return (
-        <div className="card d-flex mx-auto" style={{ maxWidth: "30rem" }}>
-            <div className="card-header text-center py-2">
-                <span>My goals</span>
-            </div>
-            <div className="card-body">
-                <form onSubmit={submitHandler} className=" d-flex flex-column">
-                    <input className="form-control mb-3" name="goal" value={data.goal} onChange={changeHandler} placeholder="My goal is .." />
-                    <input className="form-control mb-3" name="by" value={data.by} onChange={changeHandler} placeholder="By .." />
-                    <button className="btn btn-success">Set goal</button>
-                </form>
-            </div>
-        </div>
-    );
-}
-
-const ListOfGoals = (props) => {
-    return (
-        <div className="border container p-5 mt-3 rounded">
-            <h4 className="mb-3">List of goals</h4>
-            <ol className="list-group-flush list-group">
-                {
-                    props.goals.map((g, index) => (
-                        <li key={index} className="list-group-item">
-                            <span>My goal is to {g.goal} by {g.by}</span>
-                        </li>
-                    ))
-                }
-            </ol>
-        </div>
-    );
-}
+import MealsProvider from "../context/MealsContext.js";
+import { MealsList } from "./MealsList.js";
+import { MealsCounter } from "./MealsCounter.js";
 
 export default function Example() {
-    const [allGoals, updateAllGoals] = useState([]);
-
-    const addGoal = (goal) => {
-        updateAllGoals([...allGoals, goal]);
-    }
 
     return (
         <div className="container py-5">
-            <h3 className="pb-3">This example shows how lifting state up works in React.js</h3>
-            <p>Use this card to add a goal with a deadline</p>
-            <GoalForm onAdd={addGoal} />
-            <ListOfGoals goals={allGoals} />
+            <h3 className="pb-3">This example shows how Context works in React.js</h3>
+            <p>We use context here to share <span className="fw-bold">{"{meals}"}</span> between<span className="fw-bold text-success px-1">{"<MealsList />"}</span>
+                and<span className="fw-bold text-success px-1">{"<MealsCounter />"}</span></p>
+            <div className="d-flex flex-column gap-3">
+                <MealsProvider>
+                    <div className="row">
+                        <div className="col-7">
+                            <div className="row">
+                                <div className="col-7"><MealsList /></div>
+                                <div className="col-5 align-content-center">
+                                    -------><span className="alert alert-info">comes from <b>Meals List</b></span>
+                                </div>
+                            </div>
+                            <div className="row mt-2">
+                                <div className="col-7"><MealsCounter /></div>
+                                <div className="col-5 pt-3">
+                                    -><span className="alert alert-info"> comes from <b>Meals Counter</b></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="col-5 align-content-center">
+                            --><span className="alert alert-info">and both get data from <b>{"{meals}"}</b> inside <b>Meals Provider</b></span>
+                        </div>
+                    </div>
+                </MealsProvider>
+            </div>
         </div>
     );
 }
