@@ -4,104 +4,125 @@ function Info() {
     return (
         <div className="p-5">
             <div className="justify-content-between navbar">
-                <h2>About this lesson: <span className="text-primary">/use_state</span> branch</h2>
-                <p className="code"><span className="text-light">terminal></span> git checkout <span className="text-warning">use_state</span></p>
+                <h2>About this lesson: <span className="text-primary">/props_order</span> branch</h2>
+                <p className="code"><span className="text-light">terminal></span> git checkout <span className="text-warning">props_order</span></p>
             </div>
             <hr></hr>
             <div className="container mt-5">
-                <h3 className="mb-5">This branch is created to understand <span className="text-bg-success fw-bold px-1 fst-italic">useState()</span> hook in React.js</h3>
+                <h3 className="mb-5">This branch is created to understand <span className="text-bg-success fw-bold px-1 fst-italic">Props Ordering</span> in React.js</h3>
                 <ul className="d-grid gap-5">
                     <li>
-                        <h3>What is useState() hook and why do we use it?</h3>
-                        <p>useState() is one of the most fundamental hooks in React. It allows you to add state to functional components, which wasn’t possible before hooks were introduced. Let’s break it down carefully.</p>
-                        <p>useState() is a function provided by React:
+                        <h3>Why it is so important to order the props in React?</h3>
+                        <p>
                             <ol>
-                                <li>It lets you store and manage data that can change over time in a component.</li>
-                                <li>When the state changes, the component re-renders automatically to reflect the new data.</li>
+                                <li>
+                                    <b>Explicit vs. Spread Props</b>
+                                    <p>
+                                        When you write something like:
+                                    </p>
+                                    <p className="code">{"<Button "} <span className="text-warning">type='primary'</span> <span className="text-info">{"{...props}"}</span> {"/>"}</p>
+                                    <p>
+                                        <ul>
+                                            <li>type="primary" is defined first.</li>
+                                            <li>If props contains type="secondary", it overwrites "primary".</li>
+                                        </ul>
+                                    </p>
+                                    <p>
+                                        If you swap the order:
+                                    </p>
+                                    <p className="code">{"<Button "} <span className="text-info">{"{...props}"}</span> <span className="text-warning">type='primary'</span> {"/>"}</p>
+                                    <p>
+                                        <ul>
+                                            <li>Now "primary" will always win, even if props has a type.</li>
+                                        </ul>
+                                    </p>
+                                    <p className="alert alert-info"><b>Takeaway:</b> The last value for a prop wins in JSX.</p>
+                                </li>
+                                <li>
+                                    <b>Avoiding accidental overrides</b>
+                                    <p>
+                                        Imagine a reusable component:
+                                    </p>
+                                    <p className="code">
+                                        <p className="mb-0">{"const Button = ({ type, ...props }) => ("}</p>
+                                        <p className="mb-0 ps-3">
+                                            <p className="mb-0">{"<button className={`Button ${type}`} {...props}></button>"}</p>
+                                        </p>
+                                        <p className="mb-0">);</p>
+                                    </p>
+                                    <p>If a parent passes:</p>
+                                    <p className="code">{"<Button type='secondary' onClick={handleClick} />"}</p>
+                                    <p>
+                                        <ul>
+                                            <li>If ...props is before type, the parent’s type could overwrite your default styling.</li>
+                                            <li>This could break the UI if you rely on a specific type for styles.</li>
+                                        </ul>
+                                    </p>
+                                </li>
+                                <li>
+                                    <b>Event Handlers and Function Props</b>
+                                    <p>
+                                        Order is critical for event handlers:
+                                    </p>
+                                    <p className="code">{"<button onClick={() => console.log('Default')} {...props}>Click</button>"}</p>
+                                    <p>If a parent passes:</p>
+                                    <p className="code">{"<Button type='secondary' onClick={handleClick} />"}</p>
+                                    <p>
+                                        <ul>
+                                            <li>If props contains its own onClick, it overrides the default handler.</li>
+                                            <li>If you want a default handler to run even when a parent passes onClick, it must come after the spread, or you need to merge them manually.</li>
+                                        </ul>
+                                    </p>
+                                </li>
                             </ol>
-                        </p>
-                        <p>We use useState hook for:
-                            <ul>
-                                <li><b>Dynamic UI:</b>  Components can display changing data (like counters, form inputs, toggles).</li>
-                                <li><b>Reactivity:</b> When state changes via setCount, React automatically re-renders the component.</li>
-                                <li><b>Cleaner code:</b> Avoids the need for class components just to use this.state.</li>
-                                <li><b>Multiple states:</b> You can call useState() multiple times for different pieces of state.</li>
-                            </ul>
                         </p>
                         <hr></hr>
                     </li>
                     <li>
-                        <h3 className="mb-3">How does useState() hook actually work?</h3>
+                        <h3 className="mb-3">How does Ordering the props actually affect the result?</h3>
                         <p>
-                            Simply, it defines a state and handle its changes over time in a component.</p>
+                            Simply, it plays an essential role on how states and events could be used.</p>
                         <p>
-                            <span className="fw-bold">To better understand</span> how it works, we're having an example on manage counter value using two buttons (increase & decrease).
+                            <span className="fw-bold">To better understand</span> how it affects, we're having an example on passing onClick events before and after spread operator.
                         </p>
                         <hr></hr>
                         <h3>How can we implement this thing?</h3>
                         <ul className="d-grid gap-4 list-unstyled">
                             <li>
                                 <h5>We have an <span className="text-success fw-bold">{"<Example />"}</span> inside components folder</h5>
-                                <p>First, we need to define a state to handle the change over time, the <span className="text-success fw-bold">counter</span> state will be initialised with "0".</p>
-                                <p>This state is being handled with useState() hook as follows:</p>
+                                <p>First, we need to define two identical components, <span className="text-success fw-bold">Button1</span> and <span className="text-success fw-bold">Button2</span>.</p>
+                                <p><span className="text-success fw-bold">Button1</span> sets <b>onClick()</b> event <span className="text-danger fw-bold fst-italic">before</span> <b>spread operator <span className="px-1 bg-success fst-italic text-white">...props</span></b> as follows:</p>
                                 <p className="code">
-                                    <p className="mb-0">const <span className="text-warning">Example</span> {"= () => {"}</p>
+                                    <p className="mb-0">const <span className="text-warning">Button1</span> {"= ({"}<span className="bg-success">...props</span>{"}) => {"}</p>
                                     <p className="mb-0 ps-3">
-                                        <p className="mb-0">const [<span className="text-white bg-success">counter</span>, <span className="text-white bg-primary">setCounter</span>] = <span className="text-info">useState</span>(0);</p>
-                                        <p>...</p>
+                                        <p className="mb-0">return {"<button "}<span className="text-white bg-primary">onClick</span>{"={() => alert('parent is triggered!')}"} <span className="bg-success">{"{...props}"}</span> {">Login</button"}</p>
                                     </p>
                                     <p>}</p>
                                 </p>
                                 <p>
-                                    Now, we define two functions to handle the changes <span className="fw-bold text-success">increaseCounter</span> and <span className="fw-bold text-success">decreaseCounter</span>
+                                    Whereas <span className="text-success fw-bold">Button2</span> sets <b>onClick()</b> event <span className="text-danger fw-bold fst-italic">after</span> <b>spread operator <span className="px-1 bg-success fst-italic text-white">...props</span></b> as follows:
                                 </p>
-                                <p>Those functions use <span className="text-success fw-bold">setCounter</span> function to handle the <b>counter</b> state.</p>
+                                <p className="code">
+                                    <p className="mb-0">const <span className="text-warning">Button2</span> {"= ({"}<span className="bg-success">...props</span>{"}) => {"}</p>
+                                    <p className="mb-0 ps-3">
+                                        <p className="mb-0">return {"<button "}<span className="bg-success">{"{...props}"}</span> <span className="text-white bg-primary">onClick</span>{"={() => alert('parent is triggered!')}"} {">Login</button"}</p>
+                                    </p>
+                                    <p>}</p>
+                                </p>
+                                <p>Now let's call those components inside <span className="text-success fw-bold">Example</span> component</p>
                                 <p className="code">
                                     <p className="mb-0">const <span className="text-warning">Example</span> {"= () => {"}</p>
                                     <p className="mb-0 ps-3">
-                                        <p className="mb-0">const [<span className="text-white bg-success">counter</span>, <span className="text-white bg-primary">setCounter</span>] = <span className="text-info">useState</span>(0);</p>
-                                        <p>...</p>
-                                    </p>
-                                    <p className="mb-0 ps-3">
-                                        <p className="mb-0">const <span className="text-info">increaseCounter</span> {"= ("}<span className="text-white bg-success">counter</span>{") => {"}</p>
-                                        <p className="mb-0 ps-3">
-                                            <p className="mb-0"><span className="text-white bg-primary">setCounter</span>((<span className="text-white bg-success">counter</span>) => <span className="text-white bg-success">counter</span> + 1);</p>
+                                        <p className="mb-0">return(</p>
+                                        <p className="ps-3 mb-0">
+                                            <p className="mb-0">{"<div>"}</p>
+                                            <p className="ps-3 mb-0">
+                                                <p className="mb-0">{"<"}<span className="text-warning">Button1</span> <span className="bg-primary">onClick</span>{"={() => alert('Child is triggered!')}"} {"/>"} <span style={{ color: "#b1b1b1" }}>// child is triggered here!</span></p>
+                                                <p className="mb-0">{"<"}<span className="text-warning">Button2</span> <span className="bg-primary">onClick</span>{"={() => alert('Child is triggered!')}"} {"/>"} <span style={{ color: "#b1b1b1" }}>// parent is triggered here!</span></p>
+                                            </p>
+                                            <p className="mb-0">{"</div>"}</p>
                                         </p>
-                                        <p>{"};"}</p>
-                                        <p className="mb-0">const <span className="text-info">decreaseCounter</span> {"= ("}<span className="text-white bg-success">counter</span>{") => {"}</p>
-                                        <p className="mb-0 ps-3">
-                                            <p className="mb-0"><span className="text-white bg-primary">setCounter</span>((<span className="text-white bg-success">counter</span>) => <span className="text-white bg-success">counter</span> - 1);</p>
-                                        </p>
-                                        <p>{"};"}</p>
-                                        <p>...</p>
-                                    </p>
-                                    <p>{"};"}</p>
-                                </p>
-                                <p>Now all we have to do is to call these functions inside buttons as parameters for <span className="text-success fw-bold">onClick</span> event</p>
-                                <p className="code">
-                                    <p>const <span className="text-warning">Example</span> {"= () => {"}</p>
-                                    <p className="ps-3">
-                                        <p className="mb-0">const [<span className="text-white bg-success">counter</span>, <span className="text-white bg-primary">setCounter</span>] = <span className="text-info">useState</span>(0);</p>
-                                    </p>
-                                    <p className="mb-0 ps-3">
-                                        <p className="mb-0">const <span className="text-info">increaseCounter</span> {"= ("}<span className="text-white bg-success">counter</span>{") => {"}</p>
-                                        <p className="mb-0 ps-3">
-                                            <p className="mb-0"><span className="text-white bg-primary">setCounter</span>((<span className="text-white bg-success">counter</span>) => <span className="text-white bg-success">counter</span> + 1);</p>
-                                        </p>
-                                        <p>{"};"}</p>
-                                        <p className="mb-0">const <span className="text-info">decreaseCounter</span> {"= ("}<span className="text-white bg-success">counter</span>{") => {"}</p>
-                                        <p className="ps-3">
-                                            <p className="mb-0"><span className="text-white bg-primary">setCounter</span>((<span className="text-white bg-success">counter</span>) => <span className="text-white bg-success">counter</span> - 1);</p>
-                                        </p>
-                                        <p>{"};"}</p>
-                                        <p className="mb-0">return (</p>
-                                        <p className="mb-0 ps-3">
-                                            <p className="mb-0">{"<p>"} Counter: {"{"}<span className="bg-success">counter</span>{"} </p>"}</p>
-                                            <p className="mb-0">{"<button"} onClick={"{"}<span className="text-info">increaseCounter</span>{"} >Increase</button>"}</p>
-                                            <p className="mb-0">{"<button"} onClick={"{"}<span className="text-info">decreaseCounter</span>{"} >Decrease</button>"}</p>
-                                            <p className="mb-0"></p>
-                                        </p>
-                                        <p>);</p>
+                                        <p className="mb-0">);</p>
                                     </p>
                                     <p>{"};"}</p>
                                     <p className="mt-2 border-top pt-2">Visit this page to see the result: <Link className='btn btn-success' to="/example">Example</Link></p>
@@ -112,7 +133,7 @@ function Info() {
                 </ul>
                 <p>And that’s all!</p>
             </div>
-        </div>
+        </div >
     );
 }
 export default Info;
