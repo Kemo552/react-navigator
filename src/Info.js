@@ -1,4 +1,4 @@
-import Navbar from "./components/Navbar";
+import CodeBlock from "./components/CodeBlock";
 import ToggleButton from "./components/ToggleButton";
 
 function Info() {
@@ -6,7 +6,7 @@ function Info() {
         <div className="p-5">
             <div className="justify-content-between navbar">
                 <h2>About this lesson: <span className="text-primary">/use_effect</span> branch</h2>
-                <p className="code"><span className="text-light">terminal></span> git checkout <span className="text-warning">use_effect</span></p>
+                <CodeBlock code="git checkout use_effect" braces="cmd" />
             </div>
             <hr></hr>
             <div className="container mt-5">
@@ -46,9 +46,9 @@ function Info() {
                                     When the button is clicked, the changeToggle function runs and switches the value of toggle between true and false.</p>
                                 <p className="code">
                                     <p className="mb-0">const [<span className="text-warning">toggle, setToggle</span>] = useState(<span className="text-danger">false</span>);</p>
-                                    <p className="mb-0">const <span className="text-info">changeToggle</span> = () => {"{"}</p>
+                                    <p className="mb-0">const <span className="text-info">changeToggle</span>{" = () => {"}</p>
                                     <p className="mb-0 ps-3"><span className="text-warning">setToggle(<span className="text-light">!toggle</span>);</span></p>
-                                    <p>};</p>
+                                    <p>{"};"}</p>
                                 </p>
                             </li>
                             <li>
@@ -63,9 +63,9 @@ function Info() {
                                     </ul>
                                 </p>
                                 <p className="code">
-                                    <p className="mb-0"><span className="text-warning">useEffect</span>(() => {"{"}</p>
+                                    <p className="mb-0"><span className="text-warning">useEffect</span>{"(() => {"}</p>
                                     <p className="mb-0">document.title =  <span className="text-info">toggle</span>  ? "React App - Changed!" : "React App";</p>
-                                    <p>}, [<span className="text-info">toggle</span>]);</p>
+                                    <p>{"}, ["}<span className="text-info">toggle</span>]);</p>
                                 </p>
                                 <p className="alert alert-info">
                                     Important Note:
@@ -84,7 +84,7 @@ function Info() {
                             <li>
                                 <h5>Now, all we have to do is to call changeToggle() function inside onClick() event in a button tag as follows:</h5>
                                 <p className="code">
-                                    <p className="mb-0">{"<button onClick={"}<span className="text-warning">changeToggle</span>}>change title of this tab{"</button>"}</p>
+                                    <p className="mb-0">{"<button onClick={"}<span className="text-warning">changeToggle</span>{"}>change title of this tab</button>"}</p>
                                 </p>
                             </li>
                         </ul>
