@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import Footer from "./components/Footer";
 import Info from './Info';
 import "./App.css";
+import Documentation from './Documentaion';
 import Example from './components/Example';
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
         <Routes>
           <Route path='/' element={<Navigate to="/info" replace />}>Info</Route>
           <Route path='/info' element={<Info />}>Info</Route>
+          <Route path='/documentation' element={<Documentation />}>Documentation</Route>
           <Route path='/example' element={<Example />}>Example</Route>
         </Routes>
       </section>

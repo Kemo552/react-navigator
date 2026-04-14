@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
+import CodeBlock from "./components/CodeBlock";
 
 function Info() {
     return (
         <div className="p-5">
             <div className="justify-content-between navbar">
                 <h2>About this lesson: <span className="text-primary">/use_state</span> branch</h2>
-                <p className="code"><span className="text-light">terminal></span> git checkout <span className="text-warning">use_state</span></p>
+                <CodeBlock code="git checkout use_state" braces="cmd" />
             </div>
             <hr></hr>
             <div className="container mt-5">
@@ -50,7 +51,7 @@ function Info() {
                                         <p className="mb-0">const [<span className="text-white bg-success">counter</span>, <span className="text-white bg-primary">setCounter</span>] = <span className="text-info">useState</span>(0);</p>
                                         <p>...</p>
                                     </p>
-                                    <p>}</p>
+                                    <p>{"}"}</p>
                                 </p>
                                 <p>
                                     Now, we define two functions to handle the changes <span className="fw-bold text-success">increaseCounter</span> and <span className="fw-bold text-success">decreaseCounter</span>
@@ -65,12 +66,12 @@ function Info() {
                                     <p className="mb-0 ps-3">
                                         <p className="mb-0">const <span className="text-info">increaseCounter</span> {"= ("}<span className="text-white bg-success">counter</span>{") => {"}</p>
                                         <p className="mb-0 ps-3">
-                                            <p className="mb-0"><span className="text-white bg-primary">setCounter</span>((<span className="text-white bg-success">counter</span>) => <span className="text-white bg-success">counter</span> + 1);</p>
+                                            <p className="mb-0"><span className="text-white bg-primary">setCounter</span>((<span className="text-white bg-success">counter</span>{") => "}<span className="text-white bg-success">counter</span> + 1);</p>
                                         </p>
                                         <p>{"};"}</p>
                                         <p className="mb-0">const <span className="text-info">decreaseCounter</span> {"= ("}<span className="text-white bg-success">counter</span>{") => {"}</p>
                                         <p className="mb-0 ps-3">
-                                            <p className="mb-0"><span className="text-white bg-primary">setCounter</span>((<span className="text-white bg-success">counter</span>) => <span className="text-white bg-success">counter</span> - 1);</p>
+                                            <p className="mb-0"><span className="text-white bg-primary">setCounter</span>((<span className="text-white bg-success">counter</span>{") => "}<span className="text-white bg-success">counter</span> - 1);</p>
                                         </p>
                                         <p>{"};"}</p>
                                         <p>...</p>
@@ -86,12 +87,12 @@ function Info() {
                                     <p className="mb-0 ps-3">
                                         <p className="mb-0">const <span className="text-info">increaseCounter</span> {"= ("}<span className="text-white bg-success">counter</span>{") => {"}</p>
                                         <p className="mb-0 ps-3">
-                                            <p className="mb-0"><span className="text-white bg-primary">setCounter</span>((<span className="text-white bg-success">counter</span>) => <span className="text-white bg-success">counter</span> + 1);</p>
+                                            <p className="mb-0"><span className="text-white bg-primary">setCounter</span>((<span className="text-white bg-success">counter</span>{") => "}<span className="text-white bg-success">counter</span> + 1);</p>
                                         </p>
                                         <p>{"};"}</p>
                                         <p className="mb-0">const <span className="text-info">decreaseCounter</span> {"= ("}<span className="text-white bg-success">counter</span>{") => {"}</p>
                                         <p className="ps-3">
-                                            <p className="mb-0"><span className="text-white bg-primary">setCounter</span>((<span className="text-white bg-success">counter</span>) => <span className="text-white bg-success">counter</span> - 1);</p>
+                                            <p className="mb-0"><span className="text-white bg-primary">setCounter</span>((<span className="text-white bg-success">counter</span>{") => "}<span className="text-white bg-success">counter</span> - 1);</p>
                                         </p>
                                         <p>{"};"}</p>
                                         <p className="mb-0">return (</p>
