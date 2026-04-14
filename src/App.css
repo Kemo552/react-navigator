@@ -4,3 +4,26 @@
   color: white;
   padding: 0.3em 1.6em;
 }
+
+.link {
+  color: #1b1b1b;
+  position: relative;
+  text-decoration: none;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  left: 2.4rem;
+  bottom: -3px;
+  width: 30%;
+  height: 2px;
+  background-color: #ffc107;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+.link:hover::after {
+  width: 0%;
+  transition: width 0.3s ease;
+}

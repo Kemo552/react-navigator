@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
+import CodeBlock from "./components/CodeBlock";
 
 function Info() {
     return (
         <div className="p-5">
             <div className="justify-content-between navbar">
                 <h2>About this lesson: <span className="text-primary">/containment</span> branch</h2>
-                <p className="code"><span className="text-light">terminal></span> git checkout <span className="text-warning">containment</span></p>
+                <CodeBlock code="git checkout containment" braces="cmd" />
             </div>
             <hr></hr>
             <div className="container mt-5">
@@ -40,10 +41,10 @@ function Info() {
                                     <p className="mb-0">const <span className="text-warning">Modal</span>{" = () => {"}</p>
                                     <p className="mb-0 ps-3">
                                         ...
-                                        <p className="mb-0 text-info">{"<CancelButton"} /></p>
-                                        <p className="mb-0 text-info">{"<DeleteButton"} /></p>
+                                        <p className="mb-0 text-info">{"<CancelButton />"}</p>
+                                        <p className="mb-0 text-info">{"<DeleteButton />"}</p>
                                     </p>
-                                    <p>}</p>
+                                    <p>{"}"}</p>
                                 </p>
                                 <p>
                                     The <span className="text-success fw-bold">{"<Button />"}</span>component accepts props such as background and children to control its appearance and content.
@@ -53,30 +54,30 @@ function Info() {
                                     <p className="mb-0">const <span className="text-warning">Button</span>{" = ("} <span>{"{children, background}"}</span>{") => {"}</p>
                                     <p className="mb-0 ps-3">
                                         {"<button "}
-                                        <p className="mb-0 ps-3">className={"`btn btn-"}<span className="text-info">{"${background}"}</span>`></p>
+                                        <p className="mb-0 ps-3">className={"`btn btn-"}<span className="text-info">{"${"}background{"}"}</span>{"`>"}</p>
                                         <p className="mb-0 ps-3">{"{children}"}</p>
                                         <p className="mb-0">{"</button>"}</p>
                                     </p>
-                                    <p>}</p>
+                                    <p>{"}"}</p>
                                 </p>
                                 <p>By changing the props, we can dynamically control how each button looks and behaves without duplicating code.</p>
                                 <p className="code">
                                     <p className="mb-0">const <span className="text-warning">CancelButton</span>{" = () => {"}</p>
                                     <p className="mb-0 ps-3">
                                         <span className="text-info">{"<Button "}</span>
-                                        <p className="mb-0 ps-3"><span className="text-success">background=</span>{"'light'"}></p>
+                                        <p className="mb-0 ps-3"><span className="text-success">background=</span>{"'light'>"}</p>
                                         <p className="mb-0 ps-3">...</p>
                                         <p className="mb-0"><span className="text-info">{"</Button>"}</span></p>
                                     </p>
-                                    <p>}</p>
+                                    <p>{"}"}</p>
                                     <p className="mb-0 border-top pt-1">const <span className="text-warning">DeleteButton</span>{" = () => {"}</p>
                                     <p className="mb-0 ps-3">
                                         <span className="text-info">{"<Button "}</span>
-                                        <p className="mb-0 ps-3"><span className="text-success">background=</span>{"'danger'"}></p>
+                                        <p className="mb-0 ps-3"><span className="text-success">background=</span>{"'danger'>"}</p>
                                         <p className="mb-0 ps-3">...</p>
                                         <p className="mb-0"><span className="text-info">{"</Button>"}</span></p>
                                     </p>
-                                    <p>}</p>
+                                    <p>{"}"}</p>
                                     <p className="mt-2 border-top pt-2">Visit this page to see the result: <Link className='btn btn-success' to="/example">Example</Link></p>
                                 </p>
                             </li>
