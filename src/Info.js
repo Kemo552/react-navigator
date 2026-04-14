@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
+import CodeBlock from "./components/CodeBlock";
 
 function Info() {
     return (
         <div className="p-5">
             <div className="justify-content-between navbar">
                 <h2>About this lesson: <span className="text-primary">/use_reducer</span> branch</h2>
-                <p className="code"><span className="text-light">terminal></span> git checkout <span className="text-warning">use_reducer</span></p>
+                <CodeBlock code="git checkout use_reducer" braces="cmd" />
             </div>
             <hr></hr>
             <div className="container mt-5">
@@ -48,11 +49,11 @@ function Info() {
                                 <p className="code">
                                     <p className="mb-0">const <span className="text-warning">reducer</span>{" = ("} <span className="bg-info text-white">action</span>, <span className="bg-danger">state</span>{") => {"}</p>
                                     <p className="mb-0 ps-3">
-                                        <p className="mb-0">if(<span className="bg-info text-white">action</span>.type === "buy") {"{"} return {"{"} money: <span className="bg-danger text-white">state</span>.money - 10 }</p>
-                                        <p className="mb-0">if(<span className="bg-info text-white">action</span>.type === "sell") {"{"} return {"{"} money: <span className="bg-danger text-white">state</span>.money + 10 }</p>
+                                        <p className="mb-0">if(<span className="bg-info text-white">action</span>.type === "buy") {"{"} return {"{"} money: <span className="bg-danger text-white">state</span>{".money - 10 }"}</p>
+                                        <p className="mb-0">if(<span className="bg-info text-white">action</span>.type === "sell") {"{"} return {"{"} money: <span className="bg-danger text-white">state</span>{".money + 10 }"}</p>
                                         <p className="mb-0">return <span className="bg-danger text-white">state</span></p>
                                     </p>
-                                    <p>)}</p>
+                                    <p>{")}"}</p>
                                 </p>
                                 <p>
                                     Now, we define an <span className="text-success fw-bold">initial</span> state with initial value <span className="fw-bold">money: 100</span>.
@@ -69,11 +70,11 @@ function Info() {
                                         <p className="mb-0">return (</p>
                                         <p className="ps-3 mb-0">
                                             <p className="mb-0">{"<span>"} {"{"} <span className="fw-bold text-danger">state</span>.money {"}"} {"</span>"}</p>
-                                            <p className="mb-0">{"<button "} onClick={"{ () => "}<span className="text-warning">dispatch</span>({"{ type: 'buy'}"}){"}"}>buy{"</button>"}</p>
-                                            <p className="mb-0">{"<button "} onClick={"{ () => "}<span className="text-warning">dispatch</span>({"{ type: 'sell'}"}){"}"}>sell{"</button>"}</p>
+                                            <p className="mb-0">{"<button "} onClick={"{ () => "}<span className="text-warning">dispatch</span>({"{ type: 'buy'}"}){"}"}{">buy</button>"}</p>
+                                            <p className="mb-0">{"<button "} onClick={"{ () => "}<span className="text-warning">dispatch</span>({"{ type: 'sell'}"}){"}"}{">sell</button>"}</p>
                                         </p>
                                     </p>
-                                    <p>)}</p>
+                                    <p>{")}"}</p>
                                     <p className="mt-2 border-top pt-2">Visit this page to see the result: <Link className='btn btn-success' to="/example">Example</Link></p>
                                 </p>
                             </li>
