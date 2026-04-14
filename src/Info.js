@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
+import CodeBlock from "./components/CodeBlock";
 
 function Info() {
     return (
         <div className="p-5">
             <div className="justify-content-between navbar">
                 <h2>About this lesson: <span className="text-primary">/props_order</span> branch</h2>
-                <p className="code"><span className="text-light">terminal></span> git checkout <span className="text-warning">props_order</span></p>
+                <CodeBlock code="git checkout props_order" braces="cmd" />
             </div>
             <hr></hr>
             <div className="container mt-5">
@@ -46,7 +47,7 @@ function Info() {
                                     <p className="code">
                                         <p className="mb-0">{"const Button = ({ type, ...props }) => ("}</p>
                                         <p className="mb-0 ps-3">
-                                            <p className="mb-0">{"<button className={`Button ${type}`} {...props}></button>"}</p>
+                                            <p className="mb-0">{"<button className={`Button ${"}type{"}`} {...props}></button>"}</p>
                                         </p>
                                         <p className="mb-0">);</p>
                                     </p>
@@ -97,7 +98,7 @@ function Info() {
                                     <p className="mb-0 ps-3">
                                         <p className="mb-0">return {"<button "}<span className="text-white bg-primary">onClick</span>{"={() => alert('parent is triggered!')}"} <span className="bg-success">{"{...props}"}</span> {">Login</button"}</p>
                                     </p>
-                                    <p>}</p>
+                                    <p>{"}"}</p>
                                 </p>
                                 <p>
                                     Whereas <span className="text-success fw-bold">Button2</span> sets <b>onClick()</b> event <span className="text-danger fw-bold fst-italic">after</span> <b>spread operator <span className="px-1 bg-success fst-italic text-white">...props</span></b> as follows:
@@ -107,7 +108,7 @@ function Info() {
                                     <p className="mb-0 ps-3">
                                         <p className="mb-0">return {"<button "}<span className="bg-success">{"{...props}"}</span> <span className="text-white bg-primary">onClick</span>{"={() => alert('parent is triggered!')}"} {">Login</button"}</p>
                                     </p>
-                                    <p>}</p>
+                                    <p>{"}"}</p>
                                 </p>
                                 <p>Now let's call those components inside <span className="text-success fw-bold">Example</span> component</p>
                                 <p className="code">
@@ -117,8 +118,8 @@ function Info() {
                                         <p className="ps-3 mb-0">
                                             <p className="mb-0">{"<div>"}</p>
                                             <p className="ps-3 mb-0">
-                                                <p className="mb-0">{"<"}<span className="text-warning">Button1</span> <span className="bg-primary">onClick</span>{"={() => alert('Child is triggered!')}"} {"/>"} <span style={{ color: "#b1b1b1" }}>// child is triggered here!</span></p>
-                                                <p className="mb-0">{"<"}<span className="text-warning">Button2</span> <span className="bg-primary">onClick</span>{"={() => alert('Child is triggered!')}"} {"/>"} <span style={{ color: "#b1b1b1" }}>// parent is triggered here!</span></p>
+                                                <p className="mb-0">{"<"}<span className="text-warning">Button1</span> <span className="bg-primary">onClick</span>{"={() => alert('Child is triggered!')}"} {"/>"} <span style={{ color: "#b1b1b1" }}>{"// child is triggered here!"}</span></p>
+                                                <p className="mb-0">{"<"}<span className="text-warning">Button2</span> <span className="bg-primary">onClick</span>{"={() => alert('Child is triggered!')}"} {"/>"} <span style={{ color: "#b1b1b1" }}>{"// parent is triggered here!"}</span></p>
                                             </p>
                                             <p className="mb-0">{"</div>"}</p>
                                         </p>
