@@ -1,11 +1,12 @@
 import Navbar from "./components/Navbar";
+import CodeBlock from "./components/CodeBlock";
 
 function Info() {
     return (
         <div className="p-5">
             <div className="justify-content-between navbar">
                 <h2>About this lesson: <span className="text-primary">/routing</span> branch</h2>
-                <p className="code"><span className="text-light">terminal></span> git checkout <span className="text-warning">routing</span></p>
+                <CodeBlock code="git checkout master" braces="cmd" />
             </div>
             <hr></hr>
             <div className="container mt-5">
@@ -37,7 +38,7 @@ function Info() {
                                     <span className="text-warning me-3 ps-4">{"<Route"}</span>
                                     <span className="text-info me-3">path='/home'</span>
                                     <span className="text-success fw-bold">element={"{ <Home /> }"}</span>
-                                    >Home
+                                    {">Home"}
                                     <span className="text-warning">{"</Route>"}</span>
                                     <p className="text-warning mb-0">{"</Routes>"}</p>
                                 </p>
@@ -54,9 +55,9 @@ function Info() {
                             <li>
                                 <h5>2. Replace <span className="text-success">{"<a>"}</span> tag with <span className="text-success">{"<Link>"}</span></h5>
                                 <h6>before:</h6>
-                                <p className="code"><span className="text-warning me-3">{"<a"}</span><span className="text-info">href='/home'</span>> Home <span className="text-warning">{"</a>"}</span></p>
+                                <p className="code"><span className="text-warning me-3">{"<a"}</span><span className="text-info">href='/home'</span>{"> Home "}<span className="text-warning">{"</a>"}</span></p>
                                 <h6>after:</h6>
-                                <p className="code"><span className="text-warning me-3">{"<Link"}</span><span className="text-info">to='/home'</span>> Home <span className="text-warning">{"</Link>"}</span></p>
+                                <p className="code"><span className="text-warning me-3">{"<Link"}</span><span className="text-info">to='/home'</span>{"> Home "}<span className="text-warning">{"</Link>"}</span></p>
                             </li>
                         </ul>
                     </li>

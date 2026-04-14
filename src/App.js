@@ -4,8 +4,8 @@ import AboutUs from './AboutUs';
 import Navbar from './components/Navbar';
 import Footer from "./components/Footer";
 import Info from './Info';
-import Documentation from './Documentaion';
 import "./App.css";
+import Documentation from './Documentaion';
 
 function App() {
 
