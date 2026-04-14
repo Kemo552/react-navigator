@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
+import CodeBlock from "./components/CodeBlock";
 
 function Info() {
     return (
         <div className="p-5">
             <div className="justify-content-between navbar">
                 <h2>About this lesson: <span className="text-primary">/lift_state_up</span> branch</h2>
-                <p className="code"><span className="text-light">terminal></span> git checkout <span className="text-warning">lift_state_up</span></p>
+                <CodeBlock code="git checkout lift_state_up" braces="cmd" />
             </div>
             <hr></hr>
             <div className="container mt-5">
@@ -51,21 +52,21 @@ function Info() {
                                     <p className="mb-0 ps-3">
                                         <p className="mb-0">const[<span className="bg-success fw-bold text-white">data</span>, <span className="fw-bold text-success">setData</span>)] = useState({"{"}goal: "", by: ""{"}"})</p>
                                         <p>...</p>
-                                        <p className="mb-0">const <span className="bg-warning text-dark">changeHandler</span> = (event) => {"{"}</p>
+                                        <p className="mb-0">const <span className="bg-warning text-dark">changeHandler</span>{" = (event) => {"}</p>
                                         <p className="mb-0 ps-3">
                                             <p className="mb-0">
                                                 <span className="text-success fw-bold">setData</span>({"{"}
                                                 <p className="mb-0">
-                                                    ...<span className="bg-success fw-bold text-white">data</span> <span style={{ color: "#b1b1b1" }}>// to keep the existing state values while updating only the field that changed.</span>
+                                                    ...<span className="bg-success fw-bold text-white">data</span> <span style={{ color: "#b1b1b1" }}>{"// to keep the existing state values while updating only the field that changed."}</span>
                                                 </p>
                                                 <p className="mb-0">
-                                                    [event.target.name]: event.target.value <span style={{ color: "#b1b1b1" }}>// dynamically updates the specific field in the state based on which input triggered the change.</span>
+                                                    [event.target.name]: event.target.value <span style={{ color: "#b1b1b1" }}>{"// dynamically updates the specific field in the state based on which input triggered the change."}</span>
                                                 </p>
-                                                });
+                                                {"});"}
                                             </p>
                                         </p>
-                                        <p>}</p>
-                                        <p className="mb-0">const <span className="bg-info text-dark">submitHandler</span> = (event) => {"{"}</p>
+                                        <p>{"}"}</p>
+                                        <p className="mb-0">const <span className="bg-info text-dark">submitHandler</span>{" = (event) => {"}</p>
                                         <p className="mb-0 ps-3">
                                             <p className="mb-0">event.preventDefault();</p>
                                             <p className="mb-0"><span className="text-info">props</span>.<i><b>onAdd</b></i>(<span className="bg-success fw-bold text-white">data</span>);</p>
@@ -73,10 +74,10 @@ function Info() {
                                                 <span className="text-success fw-bold">setData</span>({"{goal: '', by:''}"});
                                             </p>
                                         </p>
-                                        <p>}</p>
+                                        <p>{"}"}</p>
                                         <p className="mb-0">return (</p>
                                         <p className="ps-3 mb-0">
-                                            <p className="mb-0">{"<form "} onSubmit={"{"}<span className="bg-info text-dark">submitHandler</span>{"}"}></p>
+                                            <p className="mb-0">{"<form "} onSubmit={"{"}<span className="bg-info text-dark">submitHandler</span>{"}>"}</p>
                                             <p className="mb-0 ps-3">
                                                 <p className="mb-0">{"<input "}name="goal" value={"{"}<span className="bg-success text-white fw-bold">data</span>.goal{"}"} onChange={"{"}<span className="bg-warning text-dark">changeHandler</span>{"} />"}</p>
                                                 <p className="mb-0">{"<input "}name="by" value={"{"}<span className="bg-success text-white fw-bold">data</span>.by{"}"} onChange={"{"}<span className="bg-warning text-dark">changeHandler</span>{"} />"}</p>
@@ -86,7 +87,7 @@ function Info() {
                                         </p>
                                         <p>);</p>
                                     </p>
-                                    <p>}</p>
+                                    <p>{"}"}</p>
                                 </p>
                                 <p>
                                     Now, we define a list for submitted goals.
@@ -102,7 +103,7 @@ function Info() {
                                                 <p className="mb-0 ps-3">
                                                     <p className="mb-0"><span className="text-info">props</span>.<i><b>goals</b></i>.map((<span className="bg-success text-white fw-bold">g</span>, index) {"=> ("}</p>
                                                     <p className="mb-0 ps-3">
-                                                        <p className="mb-0">{"<li "} key={"{index}"} value={"{"}<span className="bg-success text-white fw-bold">g</span>.goal{"}"}></p>
+                                                        <p className="mb-0">{"<li "} key={"{index}"} value={"{"}<span className="bg-success text-white fw-bold">g</span>.goal{"}>"}</p>
                                                         <p className="mb-0 ps-3">{"<span>"}My goal is to {"{"}<span className="bg-success text-white fw-bold">g</span>.goal{"}"} by {"{"}<span className="bg-success text-white fw-bold">g</span>.by{"}"}{"</span>"}</p>
                                                         <p className="mb-0">{"</li>"}</p>
                                                     </p>
@@ -117,11 +118,11 @@ function Info() {
                                     <p>{"}"}</p>
                                 </p>
                                 <p className="code">
-                                    <span style={{ color: "#b1b1b1" }}>// This is the parent</span>
+                                    <span style={{ color: "#b1b1b1" }}>{"// This is the parent"}</span>
                                     <p className="mb-0">const <span className="text-warning">Example</span>{" = () => {"}</p>
                                     <p className="mb-0 ps-3">
-                                        <p className="mb-0">const [<span className="bg-danger text-white">allGoals</span>, <span className="fw-bold text-danger">updateAllGoals</span>] = useState([]); <span style={{ color: "#b1b1b1" }}>--> lifting state up</span></p>
-                                        <p className="mb-0">const <span className="bg-warning text-dark">addGoal</span> = (goal) => {"{"}</p>
+                                        <p className="mb-0">const [<span className="bg-danger text-white">allGoals</span>, <span className="fw-bold text-danger">updateAllGoals</span>] = useState([]); <span style={{ color: "#b1b1b1" }}>{"--> lifting state up"}</span></p>
+                                        <p className="mb-0">const <span className="bg-warning text-dark">addGoal</span>{" = (goal) => {"}</p>
                                         <p className="mb-0 ps-3">
                                             <p className="mb-0">
                                                 <span className="fw-bold text-danger">udpateAllGoals</span>([
@@ -137,11 +138,11 @@ function Info() {
                                         <p>...</p>
                                         <p className="mb-0">return (</p>
                                         <p className="ps-3 mb-0">
-                                            <p className="mb-0">{"<"}<span className="fw-bold text-info">GoalForm</span> <i><b>onAdd</b></i>={"{"}<span className="bg-warning text-dark">addGoal</span>{"}"}{" />"} <span style={{ color: "#b1b1b1" }}>// get new state object from first child</span></p>
-                                            <p className="mb-0">{"<"}<span className="fw-bold text-info">ListOfGoals</span> <i><b>goals</b></i>={"{"}<span className="bg-danger">allGoals</span>{"}"} {" />"} <span style={{ color: "#b1b1b1" }}>// sending modified state list to second child</span></p>
+                                            <p className="mb-0">{"<"}<span className="fw-bold text-info">GoalForm</span> <i><b>onAdd</b></i>={"{"}<span className="bg-warning text-dark">addGoal</span>{"}"}{" />"} <span style={{ color: "#b1b1b1" }}>{"// get new state object from first child"}</span></p>
+                                            <p className="mb-0">{"<"}<span className="fw-bold text-info">ListOfGoals</span> <i><b>goals</b></i>={"{"}<span className="bg-danger">allGoals</span>{"}"} {" />"} <span style={{ color: "#b1b1b1" }}>{"// sending modified state list to second child"}</span></p>
                                         </p>
                                     </p>
-                                    <p>)}</p>
+                                    <p>{")}"}</p>
                                     <p className="mt-2 border-top pt-2">Visit this page to see the result: <Link className='btn btn-success' to="/example">Example</Link></p>
                                 </p>
                             </li>
