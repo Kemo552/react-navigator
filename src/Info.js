@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
+import CodeBlock from "./components/CodeBlock";
 
 function Info() {
     return (
         <div className="p-5">
             <div className="justify-content-between navbar">
                 <h2>About this lesson: <span className="text-primary">/use_ref</span> branch</h2>
-                <p className="code"><span className="text-light">terminal></span> git checkout <span className="text-warning">use_ref</span></p>
-            </div>
+                <CodeBlock code="git checkout use_ref" braces="cmd" /></div>
             <hr></hr>
             <div className="container mt-5">
                 <h3 className="mb-5">This branch is created to understand <span className="text-bg-success fw-bold px-1 fst-italic">useRef()</span> in React.js</h3>
@@ -68,9 +68,9 @@ function Info() {
                                         const <span className="bg-danger">inputRef</span> = <span className="text-info">useRef</span>(null);
                                         <p>...</p>
                                         <p className="mb-0">return (</p>
-                                        <p className="mb-0 ps-3">{"<input "} ref="<span className="bg-danger">inputRef</span>" ... /></p>
+                                        <p className="mb-0 ps-3">{"<input "} ref="<span className="bg-danger">inputRef</span>"{" ... />"}</p>
                                     </p>
-                                    <p>)}</p>
+                                    <p>{")}"}</p>
                                 </p>
                                 <p>
                                     Now, we define a <span className="text-success fw-bold">{"<button>"}</span> and a function <span className="fw-bold">focusInput()</span> to be added as an event to this button, this function triggers input refrence.
@@ -79,14 +79,14 @@ function Info() {
                                     <p className="mb-0">const <span className="text-warning">Example</span>{" = () => {"}</p>
                                     <p className="mb-0 ps-3">
                                         const inputRef = useRef(null);
-                                        <p className="mb-0">const <span className="bg-danger">focusInput</span> = () => {"{"}</p>
+                                        <p className="mb-0">const <span className="bg-danger">focusInput</span>{" = () => {"}</p>
                                         <p className="mb-0 ps-3">inputRef.current.focus();</p>
                                         <p className="mb-0">{"}"}</p>
                                         <p className="mb-0">return (</p>
-                                        <p className="mb-0 ps-3">{"<input "} ref="inputRef" ... /></p>
-                                        <p className="mb-0 ps-3">{"<button "} onClick="<span className="bg-danger">focusInput</span>" ... ></p>
+                                        <p className="mb-0 ps-3">{"<input "} ref="inputRef" {"... />"}</p>
+                                        <p className="mb-0 ps-3">{"<button "} onClick="<span className="bg-danger">focusInput</span>" {"... >"}</p>
                                     </p>
-                                    <p>)}</p>
+                                    <p>{")}"}</p>
                                     <p className="mt-2 border-top pt-2">Visit this page to see the result: <Link className='btn btn-success' to="/example">Example</Link></p>
                                 </p>
                                 <p className="alert alert-info">
@@ -107,9 +107,9 @@ function Info() {
                                         <p>...</p>
                                         <p className="mb-0">return (</p>
                                         <p className="mb-0 ps-3">{"<span>"} <span className="bg-info text-dark">{"{result}"}</span> {"</span>"}</p>
-                                        <p className="mb-0 ps-3">{"<input "} ref="<span className="bg-danger">inputRef</span>" ... /></p>
+                                        <p className="mb-0 ps-3">{"<input "} ref="<span className="bg-danger">inputRef</span>" {"... />"}</p>
                                     </p>
-                                    <p>)}</p>
+                                    <p>{")}"}</p>
                                 </p>
                                 <p>
                                     Now, we define a <span className="text-success fw-bold">{"<button>"}</span> and a function <span className="fw-bold">add()</span> to be added
@@ -121,15 +121,15 @@ function Info() {
                                         <p className="mb-0">const <span className="text-danger fw-bold">inputRef</span> = useRef(null);</p>
                                         <p className="mb-0">const [<span className="text-info">result</span>, <span className="bg-info text-dark">setResult</span>] = useState(0);</p>
                                         <p></p>
-                                        <p className="mb-0">const <span className="bg-danger">add</span> = (e) => {"{"}</p>
-                                        <p className="mb-0 ps-3"><span className="bg-info text-dark">setResult</span>((<span className="text-info">result</span>) => <span className="text-info">result</span> + Number(<span className="text-danger fw-bold">inputRef</span>.current.value))</p>
+                                        <p className="mb-0">const <span className="bg-danger">add</span>{" = (e) => {"}</p>
+                                        <p className="mb-0 ps-3"><span className="bg-info text-dark">setResult</span>((<span className="text-info">result</span>{") => "}<span className="text-info">result</span> + Number(<span className="text-danger fw-bold">inputRef</span>.current.value))</p>
                                         <p className="mb-0">{"}"}</p>
                                         <p>...</p>
                                         <p className="mb-0">return (</p>
-                                        <p className="mb-0 ps-3">{"<input "} ref="inputRef" ... /></p>
-                                        <p className="mb-0 ps-3">{"<button "} onClick="<span className="bg-danger">add</span>">+{"</button>"}</p>
+                                        <p className="mb-0 ps-3">{"<input "} ref="inputRef" {"... />"}</p>
+                                        <p className="mb-0 ps-3">{"<button "} onClick="<span className="bg-danger">add</span>"{"}>+</button>"}</p>
                                     </p>
-                                    <p>)}</p>
+                                    <p>{")}"}</p>
                                     <p className="mt-2 border-top pt-2">Visit this page to see the result: <Link className='btn btn-success' to="/example-2">Example2</Link></p>
                                 </p>
                                 <p className="alert alert-info">
