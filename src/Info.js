@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
+import CodeBlock from "./components/CodeBlock";
 
 function Info() {
     return (
         <div className="p-5">
             <div className="justify-content-between navbar">
                 <h2>About this lesson: <span className="text-primary">/context</span> branch</h2>
-                <p className="code"><span className="text-light">terminal></span> git checkout <span className="text-warning">context</span></p>
+                <CodeBlock code="git checkout master" braces="cmd" />
             </div>
             <hr></hr>
             <div className="container mt-5">
@@ -86,15 +87,15 @@ function Info() {
                                         </p>
                                         <p>);</p>
                                     </p>
-                                    <p>}</p>
-                                    <p>export const <span className="text-dark bg-warning">useMealsContext</span> = () => useContext(<span className="text-info">MealsContext</span>);</p>
+                                    <p>{"}"}</p>
+                                    <p>export const <span className="text-dark bg-warning">useMealsContext</span>{" = () => useContext("}<span className="text-info">MealsContext</span>);</p>
                                     <p>export default <span className="text-warning">MealsProvider</span>;</p>
                                 </p>
                                 <p>
                                     Now, inside components folder we define components that uses this provider (in this example: MealsList & MealsCounter).
                                 </p>
                                 <p className="code">
-                                    <p className="pb-0 pt-2 mb-1" style={{ color: "#b1b1b1" }}>// 1. MealsList.js</p>
+                                    <p className="pb-0 pt-2 mb-1" style={{ color: "#b1b1b1" }}>{"// 1. MealsList.js"}</p>
                                     <p className="mb-0">export const <span className="bg-danger text-white">MealsList</span>{" = () => {"}</p>
                                     <p className="mb-0 ps-3">
                                         <p className="mb-0">const <span className="text-dark bg-light">{"{meals}"}</span> = <span className="text-dark bg-warning">useMealsContext</span></p>
@@ -106,7 +107,7 @@ function Info() {
                                                 <p className="mb-0 ps-3">
                                                     <p className="mb-0"><span className="text-dark bg-light">{"meals"}</span>.map((<span className="bg-success text-white fw-bold">meal</span>, index) {"=> ("}</p>
                                                     <p className="mb-0 ps-3">
-                                                        <p className="mb-0">{"<li "} key={"{index}"}></p>
+                                                        <p className="mb-0">{"<li "} key={"{index}>"}</p>
                                                         <p className="mb-0 ps-3"><span className="bg-success text-white fw-bold">{"{meal}"}</span></p>
                                                         <p className="mb-0">{"</li>"}</p>
                                                     </p>
@@ -119,7 +120,7 @@ function Info() {
                                         <p>);</p>
                                     </p>
                                     <p>{"}"}</p>
-                                    <p className="border-top pt-2 mt-3" style={{ color: "#b1b1b1" }}>// 2. MealsCounter.js</p>
+                                    <p className="border-top pt-2 mt-3" style={{ color: "#b1b1b1" }}>{"// 2. MealsCounter.js"}</p>
                                     <p className="mb-0">export const <span className="bg-danger text-white">MealsCounter</span>{" = () => {"}</p>
                                     <p className="mb-0 ps-3">
                                         <p className="mb-0">const <span className="text-dark bg-light">{"{meals}"}</span> = <span className="text-dark bg-warning">useMealsContext</span></p>
@@ -149,7 +150,7 @@ function Info() {
                                             <p className="mb-0"><span className="text-warning">{"</MealsProvider>"}</span></p>
                                         </p>
                                     </p>
-                                    <p>)}</p>
+                                    <p>{")}"}</p>
                                     <p className="mt-2 border-top pt-2">Visit this page to see the result: <Link className='btn btn-success' to="/example">Example</Link></p>
                                 </p>
                             </li>
@@ -173,8 +174,8 @@ function Info() {
                                         </p>
                                         <p>);</p>
                                     </p>
-                                    <p>}</p>
-                                    <p>export const <span className="text-dark bg-warning">useUserContext</span> = () => useContext(<span className="text-info">UserContext</span>);</p>
+                                    <p>{"}"}</p>
+                                    <p>export const <span className="text-dark bg-warning">useUserContext</span>{" = () => useContext("}<span className="text-info">UserContext</span>);</p>
                                     <p>export default <span className="text-warning">UserProvider</span>;</p>
                                 </p>
                                 <p>
@@ -182,7 +183,7 @@ function Info() {
                                 </p>
                                 <p>So, basically all we have to do now is to call those components inside Example2</p>
                                 <p className="code">
-                                    <p className="pt-2 mb-1" style={{ color: "#b1b1b1" }}>// Profile page:</p>
+                                    <p className="pt-2 mb-1" style={{ color: "#b1b1b1" }}>{"// Profile page:"}</p>
                                     <p className="mb-0">const <span className="bg-danger text-white">Profile</span>{" = () => {"}</p>
                                     <p className="mb-0 ps-3">
                                         <p className="mb-0">const <span className="text-dark bg-light">{"{user}"}</span> = <span className="text-dark bg-warning">useMealsContext</span></p>
@@ -194,15 +195,15 @@ function Info() {
                                         </p>
                                         <p className="mb-0">);</p>
                                     </p>
-                                    <p>}</p>
-                                    <p className="border-top pt-2 mb-1" style={{ color: "#b1b1b1" }}>// Navbar(modify):</p>
-                                    <p className="pt-1 mb-0" style={{ color: "#8eb96a" }}>// We need to call user using useUserContext as follows: </p>
+                                    <p>{"}"}</p>
+                                    <p className="border-top pt-2 mb-1" style={{ color: "#b1b1b1" }}>{"// Navbar(modify):"}</p>
+                                    <p className="pt-1 mb-0" style={{ color: "#8eb96a" }}>{"// We need to call user using useUserContext as follows: "}</p>
                                     <p className="mb-0">const <span className="text-dark bg-light">{"{user}"}</span> = <span className="text-dark bg-warning">useMealsContext</span></p>
                                     <p>...</p>
-                                    <p className="pt-1 mb-0" style={{ color: "#8eb96a" }}>// Now we use the user object as we need: </p>
+                                    <p className="pt-1 mb-0" style={{ color: "#8eb96a" }}>{"// Now we use the user object as we need: "}</p>
                                     <p className="mb-0">{"<p>"}Hello, {"{"}<span className="text-dark bg-light">user</span>.name{"}"} {"</p>"}</p>
                                     <p>...</p>
-                                    <p className="border-top pt-2 mb-1" style={{ color: "#b1b1b1" }}>// Example2:</p>
+                                    <p className="border-top pt-2 mb-1" style={{ color: "#b1b1b1" }}>{"// Example2:"}</p>
                                     <p className="mb-0">const <span className="text-warning">Example2</span>{" = () => {"}</p>
                                     <p className="mb-0 ps-3">
                                         <p className="mb-0"><span className="text-warning">{"<UserProvider>"}</span></p>
@@ -212,7 +213,7 @@ function Info() {
                                         </p>
                                         <p className="mb-0"><span className="text-warning">{"</UserProvider>"}</span></p>
                                     </p>
-                                    <p>)}</p>
+                                    <p>{")}"}</p>
                                     <p className="mt-2 border-top pt-2">Visit this page to see the result: <Link className='btn btn-success' to="/example-2">Example2</Link></p>
                                 </p>
                             </li>
