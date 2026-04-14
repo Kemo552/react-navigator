@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
+import CodeBlock from "./components/CodeBlock";
 
 function Info() {
     return (
         <div className="p-5">
             <div className="justify-content-between navbar">
                 <h2>About this lesson: <span className="text-primary">/clone_element</span> branch</h2>
-                <p className="code"><span className="text-light">terminal></span> git checkout <span className="text-warning">clone_element</span></p>
+                <CodeBlock code="git checkout clone_element" braces="cmd" />
             </div>
             <hr></hr>
             <div className="container mt-5">
@@ -44,8 +45,8 @@ function Info() {
                                     to loop through each child element and React.cloneElement() to add custom styles (padding) without modifying the original elements.</p>
                                 <p>By changing the spacing prop, we can dynamically adjust the gap between the list items.</p>
                                 <p className="code">
-                                    <p className="mb-0"><span className="text-warning">{"<Row"}<span className="text-info px-2">spacing={"{'10px'}"}</span>>...{"</Row>"}</span></p>
-                                    <p className="mb-0"><span className="text-warning">{"<Row"}<span className="text-info px-2">spacing={"{'20px'}"}</span>>...{"</Row>"}</span></p>
+                                    <p className="mb-0"><span className="text-warning">{"<Row"}<span className="text-info px-2">spacing={"{'10px'}"}</span>{">..."}{"</Row>"}</span></p>
+                                    <p className="mb-0"><span className="text-warning">{"<Row"}<span className="text-info px-2">spacing={"{'20px'}"}</span>{">..."}{"</Row>"}</span></p>
                                     <p className="mt-2 border-top pt-2">Visit this page to see the result: <Link className='btn btn-success' to="/example">Example</Link></p>
                                 </p>
                             </li>
