@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
+import CodeBlock from "./components/CodeBlock";
 
 function Info() {
     return (
         <div className="p-5">
             <div className="justify-content-between navbar">
                 <h2>About this lesson: <span className="text-primary">/higher_order_component</span> branch</h2>
-                <p className="code"><span className="text-light">terminal></span> git checkout <span className="text-warning">higher_order_component(HOC)</span></p>
+                <CodeBlock code="git checkout higher_order_component(HOC)" braces="cmd" />
             </div>
             <hr></hr>
             <div className="container mt-5">
@@ -71,7 +72,7 @@ function Info() {
                                         </p>
                                         <p>);</p>
                                     </p>
-                                    <p>}</p>
+                                    <p>{"}"}</p>
                                 </p>
                                 <p>
                                     Now, we define the Higher Order Component <span className="text-success">withMousePosition</span> which will be called <b>Wrapper Component</b>
@@ -85,7 +86,7 @@ function Info() {
                                             <p className="mb-0">const [<span className="text-dark bg-light">{"position"}</span>, <span className="bg-success">setPosition</span>] = useState({"{x: 0, y:0}"});</p>
                                             <p className="mb-0">return (</p>
                                             <p className="ps-3 mb-0">
-                                                <p className="mb-0">useEffect(() => {"{"}</p>
+                                                <p className="mb-0">{"useEffect(() => {"}</p>
                                                 <p className="mb-0 ps-3">
                                                     <p className="mb-0">const <span className="text-info">handleMousePositionChange</span> = (e) {"=> {"}</p>
                                                     <p className="mb-0 ps-3">
@@ -124,7 +125,7 @@ function Info() {
                                             <p className="mb-0"><span className="bg-success">{"<PanelMouseTracker />"}</span></p>
                                         </p>
                                     </p>
-                                    <p>)}</p>
+                                    <p>{")}"}</p>
                                     <p className="mt-2 border-top pt-2">Visit this page to see the result: <Link className='btn btn-success' to="/example">Example</Link></p>
                                 </p>
                             </li>
