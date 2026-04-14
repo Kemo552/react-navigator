@@ -6,7 +6,7 @@ function Info() {
         <div className="p-5">
             <div className="justify-content-between navbar">
                 <h2>About this lesson: <span className="text-primary">/context</span> branch</h2>
-                <CodeBlock code="git checkout master" braces="cmd" />
+                <CodeBlock code="git checkout context" braces="cmd" />
             </div>
             <hr></hr>
             <div className="container mt-5">
